@@ -1,5 +1,27 @@
-# nasec-agro-ontologies
-Formal OWL ontologies, SHACL biophysical audit rules, and reference knowledge graphs for neuro-symbolic agricultural AI.
+## 📊 Interactive Knowledge Graph Visualization
+
+Explore the live, interactive node-link graph generated directly from our OWL/RDF Turtle files:  
+👉 **[Launch Interactive Knowledge Graph (GitHub Pages)](https://github.io)**
+
+```mermaid
+graph LR
+    Cultivar["🌾 Spring Wheat 'Astana 2'<br/><i>(CropCultivar)</i>"]
+    ZoneNorth["🌍 Northern Steppe Zone<br/><i>(320 mm/yr precip.)</i>"]
+    ZoneArid["🏜️ Arid Semi-Desert Zone<br/><i>(190 mm/yr precip.)</i>"]
+    Pathogen["🦠 Stem Rust<br/><i>(Puccinia graminis)</i>"]
+    Verified["✅ NASEC Field Trial<br/><i>(isVerifiedByNASEC: true)</i>"]
+
+    Cultivar -- "recommendedForZone<br/>(Valid: 260mm ≤ 320mm)" --> ZoneNorth
+    Cultivar -- "resistantTo" --> Pathogen
+    Cultivar -- "verifiedBy" --> Verified
+    Cultivar -. "❌ BLOCKED by SHACL<br/>(Water deficit violation)" .-> ZoneArid
+
+    style Cultivar fill:#1e7b48,stroke:#145230,color:#fff
+    style ZoneNorth fill:#0a66c2,stroke:#084b8a,color:#fff
+    style ZoneArid fill:#b91c1c,stroke:#7f1d1d,color:#fff
+    style Pathogen fill:#d97706,stroke:#92400e,color:#fff
+    style Verified fill:#374151,stroke:#1f2937,color:#fff
+```
 
 # NASEC-AgroKG: Formal Ontologies & Neuro-Symbolic Validation for Agricultural AI
 
