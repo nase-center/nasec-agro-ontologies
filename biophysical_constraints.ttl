@@ -1,0 +1,48 @@
+@prefix sh: <http://w3.org> .
+@prefix xsd: <http://w3.org> .
+@prefix nasec: <https://nasec.kz> .
+
+nasec:CultivarValidationShape a sh:NodeShape ;
+    sh:targetClass nasec:CropCultivar ;
+
+    sh:property [
+        sh:path nasec:isVerifiedByNASEC ;
+        sh:hasValue "true"^^xsd:boolean ;
+        sh:minCount 1 ;
+        sh:message "Audit Failure: Cultivar entity lacks NASEC empirical verification flag."@en ;
+    ] ;
+
+    sh:property [
+        sh:path nasec:growingDegreeDaysRequired ;
+        sh:datatype xsd:float ;
+        sh:minInclusive 600.0 ;
+        sh:maxInclusive 4500.0 ;
+        sh:minCount 1 ;
+        sh:message "Biophysical Violation: GDD falls outside plausible continental crop bounds."@en ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Logical Contradiction: Cultivar cannot be both resistantTo and susceptibleTo the same pathogen."@en ;
+        sh:select """
+            PREFIX nasec: <https://nasec.kz>
+            SELECT $this ?pathogen WHERE {
+                $this nasec:resistantTo ?pathogen .
+                $this nasec:susceptibleTo ?pathogen .
+            }
+        """ ;
+    ] ;
+
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Agronomic Violation: Cultivar precipitation demand exceeds target zone mean precipitation."@en ;
+        sh:select """
+            PREFIX nasec: <https://nasec.kz>
+            SELECT $this ?zone WHERE {
+                $this nasec:recommendedForZone ?zone .
+                $this nasec:minAnnualPrecipitationMM ?reqRain .
+                ?zone nasec:meanAnnualPrecipitationMM ?zoneRain .
+                FILTER (?reqRain > (?zoneRain + 40.0))
+            }
+        """ ;
+    ] .
