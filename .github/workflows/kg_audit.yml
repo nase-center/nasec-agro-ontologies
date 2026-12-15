@@ -11,20 +11,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
       - name: Install Semantic Web dependencies
         run: pip install -r requirements.txt
 
       - name: Run NASEC SHACL & Biophysical Consistency Audit
         run: |
-          python validation/validate_kg.py \
-            --schema ontologies/agro_core_schema.ttl \
-            --data examples/sample_spring_wheat_kg.ttl \
-            --shapes shacl_shapes/biophysical_constraints.ttl
-
+          python validate_kg.py \
+            --schema agro_core_schema.ttl \
+            --data sample_spring_wheat_kg.ttl \
+            --shapes biophysical_constraints.ttl
