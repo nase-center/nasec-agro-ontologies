@@ -1,7 +1,7 @@
 ## 📊 Interactive Knowledge Graph Visualization
 
 Explore the live, interactive node-link graph generated directly from our OWL/RDF Turtle files:  
-👉 **[Launch Interactive Knowledge Graph (GitHub Pages)](https://github.io)**
+👉 **[Launch Interactive Knowledge Graph (GitHub Pages)]([https://github.io](https://nase-center.github.io/nasec-agro-ontologies/))**
 
 ```mermaid
 graph LR
