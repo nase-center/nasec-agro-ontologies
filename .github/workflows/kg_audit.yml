@@ -1,4 +1,4 @@
-name: Scientific KG Audit
+name: Scientific KG Audit & Visualization
 
 on:
   push:
@@ -6,8 +6,13 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
-  shacl-validation:
+  audit-and-build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -18,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Semantic Web dependencies
+      - name: Install Semantic Web & Visualization dependencies
         run: pip install -r requirements.txt
 
       - name: Run NASEC SHACL & Biophysical Consistency Audit
@@ -27,3 +32,28 @@ jobs:
             --schema agro_core_schema.ttl \
             --data sample_spring_wheat_kg.ttl \
             --shapes biophysical_constraints.ttl
+
+      - name: Generate Interactive HTML Knowledge Graph
+        run: |
+          python visualize_kg.py \
+            --schema agro_core_schema.ttl \
+            --data sample_spring_wheat_kg.ttl \
+            --output docs/index.html
+
+      - name: Upload GitHub Pages artifact
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy-visualization:
+    needs: audit-and-build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
