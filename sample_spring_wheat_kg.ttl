@@ -1,0 +1,22 @@
+@prefix rdfs: <http://w3.org> .
+@prefix xsd: <http://w3.org> .
+@prefix nasec: <https://nasec.kz> .
+
+nasec:Zone_Northern_Steppe a nasec:AgroecologicalZone ;
+    rdfs:label "Northern Steppe Chernozem Zone (Akmola / Kostanay)"@en ;
+    nasec:meanAnnualPrecipitationMM "320.0"^^xsd:float .
+
+nasec:Zone_Arid_SemiDesert a nasec:AgroecologicalZone ;
+    rdfs:label "Central-Western Dry Steppe & Semi-Desert Zone"@en ;
+    nasec:meanAnnualPrecipitationMM "190.0"^^xsd:float .
+
+nasec:Pathogen_Puccinia_graminis a nasec:Pathogen ;
+    rdfs:label "Stem Rust (Puccinia graminis)"@en .
+
+nasec:Cultivar_Astana_2 a nasec:CropCultivar ;
+    rdfs:label "Spring Bread Wheat 'Astana 2' (Illustrative Record)"@en ;
+    nasec:recommendedForZone nasec:Zone_Northern_Steppe ;
+    nasec:resistantTo nasec:Pathogen_Puccinia_graminis ;
+    nasec:minAnnualPrecipitationMM "260.0"^^xsd:float ;
+    nasec:growingDegreeDaysRequired "1450.0"^^xsd:float ;
+    nasec:isVerifiedByNASEC "true"^^xsd:boolean .
