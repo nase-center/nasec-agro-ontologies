@@ -1,0 +1,50 @@
+@prefix rdf: <http://w3.org> .
+@prefix rdfs: <http://w3.org> .
+@prefix owl: <http://w3.org> .
+@prefix xsd: <http://w3.org> .
+@prefix nasec: <https://nasec.kz> .
+
+<https://nasec.kz> a owl:Ontology ;
+    rdfs:label "NASEC Core Agroscientific Ontology"@en ;
+    rdfs:comment "Reference OWL 2 ontology formalizing Genotype x Environment x Management (G x E x M) and phytosanitary relations."@en ;
+    owl:versionInfo "0.1.0-prototype" .
+
+nasec:CropCultivar a owl:Class ;
+    rdfs:label "Crop Cultivar (Genotype)"@en .
+
+nasec:AgroecologicalZone a owl:Class ;
+    rdfs:label "Agroecological Zone (Environment)"@en .
+
+nasec:ManagementPractice a owl:Class ;
+    rdfs:label "Agronomic Management Protocol"@en .
+
+nasec:Pathogen a owl:Class ;
+    rdfs:label "Plant Pathogen or Pest"@en .
+
+nasec:recommendedForZone a owl:ObjectProperty ;
+    rdfs:domain nasec:CropCultivar ;
+    rdfs:range nasec:AgroecologicalZone .
+
+nasec:resistantTo a owl:ObjectProperty ;
+    rdfs:domain nasec:CropCultivar ;
+    rdfs:range nasec:Pathogen .
+
+nasec:susceptibleTo a owl:ObjectProperty ;
+    rdfs:domain nasec:CropCultivar ;
+    rdfs:range nasec:Pathogen .
+
+nasec:minAnnualPrecipitationMM a owl:DatatypeProperty ;
+    rdfs:domain nasec:CropCultivar ;
+    rdfs:range xsd:float .
+
+nasec:growingDegreeDaysRequired a owl:DatatypeProperty ;
+    rdfs:domain nasec:CropCultivar ;
+    rdfs:range xsd:float .
+
+nasec:meanAnnualPrecipitationMM a owl:DatatypeProperty ;
+    rdfs:domain nasec:AgroecologicalZone ;
+    rdfs:range xsd:float .
+
+nasec:isVerifiedByNASEC a owl:DatatypeProperty ;
+    rdfs:domain nasec:CropCultivar ;
+    rdfs:range xsd:boolean .
