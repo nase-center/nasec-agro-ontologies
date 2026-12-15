@@ -1,2 +1,6 @@
 rdflib>=7.0.0
 pyshacl>=0.26.0
+rdflib>=7.0.0
+pyshacl>=0.26.0
+pyvis>=0.3.2
+
