@@ -22,6 +22,10 @@ graph LR
     style Pathogen fill:#d97706,stroke:#92400e,color:#fff
     style Verified fill:#374151,stroke:#1f2937,color:#fff
 ```
+> **Figure 1: Neuro-Symbolic Biophysical & Logical Auditing Example (`Cultivar_Astana_2`).**  
+> The graph illustrates how NASEC’s SHACL validation layer enforces domain constraints across the $\text{G} \times \text{E} \times \text{M}$ continuum:
+> * **Verified Edges (Solid Arrows):** Cultivar *'Astana 2'* (minimum moisture requirement: $260\text{ mm/yr}$) is scientifically valid for the *Northern Steppe Zone* ($320\text{ mm/yr}$), carries verified genetic resistance (`resistantTo`) against *Stem Rust* (*Puccinia graminis*), and holds empirical field-trial certification (`isVerifiedByNASEC: true`).
+> * **Blocked Edge (Dashed Red Arrow):** Any downstream recommendation assigning *'Astana 2'* to the *Arid Semi-Desert Zone* ($190\text{ mm/yr}$) is automatically rejected (`❌ BLOCKED by SHACL`) due to a hydrological deficit violation, preventing hallucinated agronomic advice in external LLM/GraphRAG systems.
 
 # NASEC-AgroKG: Formal Ontologies & Neuro-Symbolic Validation for Agricultural AI
 
